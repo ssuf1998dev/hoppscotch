@@ -1,0 +1,26 @@
+{
+  "folders": [
+    {
+      "path": ".",
+      "name": "hoppscotch",
+    },
+    {
+      "path": "packages/hoppscotch-desktop",
+      "name": "desktop",
+    },
+    {
+      "path": "packages/hoppscotch-common",
+      "name": "common",
+    },
+    {
+      "path": "packages/hoppscotch-selfhost-web",
+      "name": "selfhost-web",
+    },
+  ],
+  "settings": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.codeActionsOnSave": {
+      "source.fixAll.eslint": "explicit",
+    },
+  },
+}
