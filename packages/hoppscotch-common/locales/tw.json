@@ -707,7 +707,8 @@
     "use_experimental_url_bar": "使用帶有環境醒目標示的實驗性網址欄",
     "user": "使用者",
     "verified_email": "已確認電子郵件地址",
-    "verify_email": "確認電子郵件地址"
+    "verify_email": "確認電子郵件地址",
+    "scaling": "縮放"
   },
   "shared_requests": {
     "button": "按鈕",

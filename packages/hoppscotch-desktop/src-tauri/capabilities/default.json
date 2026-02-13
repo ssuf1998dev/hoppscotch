@@ -11,6 +11,7 @@
     "core:default",
     "core:window:default",
     "core:window:allow-start-dragging",
+    "core:webview:allow-set-webview-zoom",
     "shell:allow-open",
     "store:default",
     "dialog:default",

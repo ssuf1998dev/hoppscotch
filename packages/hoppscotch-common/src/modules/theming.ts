@@ -6,6 +6,7 @@ import type { HoppBgColor } from "~/newstore/settings"
 import { PersistenceService } from "~/services/persistence"
 import { HoppModule } from "."
 import { getService } from "./dioc"
+import { invokeAction } from "~/helpers/actions"
 
 export type HoppColorMode = {
   preference: HoppBgColor
@@ -73,9 +74,22 @@ const applyAccentColor = (_app: App) => {
   )
 }
 
+const applyScaling = (_app: App) => {
+  const [pref] = useSettingStatic("DESKTOP_SCALING")
+
+  watch(
+    pref,
+    (newPref) => {
+      invokeAction("settings.scaling", newPref)
+    },
+    { immediate: true }
+  )
+}
+
 export default <HoppModule>{
   onVueAppInit(app) {
     applyColorMode(app)
     applyAccentColor(app)
+    applyScaling(app)
   },
 }

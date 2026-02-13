@@ -13,7 +13,12 @@ import {
 } from "@hoppscotch/data"
 import { entityReference } from "verzod"
 import { z } from "zod"
-import { HoppAccentColors, HoppBgColors } from "~/newstore/settings"
+import {
+  HoppAccentColors,
+  HoppBgColors,
+  maxScaling,
+  minScaling,
+} from "~/newstore/settings"
 
 const ThemeColorSchema = z.enum([
   "green",
@@ -26,6 +31,10 @@ const ThemeColorSchema = z.enum([
   "red",
   "pink",
 ])
+
+export const scalingSchema = z
+  .number()
+  .transform((v) => Math.min(maxScaling, Math.max(minScaling, v)))
 
 const BgColorSchema = z.enum(["system", "light", "dark", "black"])
 
@@ -46,6 +55,7 @@ const SettingsDefSchema = z.object({
     oauth2Token: z.optional(z.boolean()),
   }),
   THEME_COLOR: ThemeColorSchema,
+  DESKTOP_SCALING: scalingSchema,
   BG_COLOR: BgColorSchema,
   ENCODE_MODE: EncodeMode.catch("enable"),
   TELEMETRY_ENABLED: z.boolean(),

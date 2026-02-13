@@ -21,6 +21,10 @@ export const HoppAccentColors = [
   "pink",
 ] as const
 
+export const maxScaling = 2
+export const minScaling = 0.5
+export const scalingPrecision = 3
+
 export const EncodeModes = ["enable", "disable", "auto"] as const
 
 export type EncodeMode = (typeof EncodeModes)[number]
@@ -65,6 +69,7 @@ export type SettingsDef = {
     oauth2Token: boolean
   }
   THEME_COLOR: HoppAccentColor
+  DESKTOP_SCALING: number
   BG_COLOR: HoppBgColor
   ENCODE_MODE: EncodeMode
   TELEMETRY_ENABLED: boolean
@@ -134,6 +139,7 @@ export const getDefaultSettings = (): SettingsDef => {
       oauth2Token: true,
     },
     THEME_COLOR: "indigo",
+    DESKTOP_SCALING: 1,
     BG_COLOR: "system",
     ENCODE_MODE: "enable",
     TELEMETRY_ENABLED: true,

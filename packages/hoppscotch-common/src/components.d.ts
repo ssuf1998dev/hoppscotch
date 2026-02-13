@@ -320,6 +320,7 @@ declare module 'vue' {
     SmartColorModePicker: typeof import('./components/smart/ColorModePicker.vue')['default']
     SmartEncodingPicker: typeof import('./components/smart/EncodingPicker.vue')['default']
     SmartEnvInput: typeof import('./components/smart/EnvInput.vue')['default']
+    SmartScaling: typeof import('./components/smart/Scaling.vue')['default']
     TabPrimary: typeof import('./components/tab/Primary.vue')['default']
     TabSecondary: typeof import('./components/tab/Secondary.vue')['default']
     TabsNav: typeof import('./components/TabsNav.vue')['default']

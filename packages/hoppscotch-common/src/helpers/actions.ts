@@ -11,6 +11,7 @@ import { HoppGQLSaveContext } from "./graphql/document"
 import { GQLOptionTabs } from "~/components/graphql/RequestOptions.vue"
 import { getKernelMode } from "@hoppscotch/kernel"
 import { invoke } from "@tauri-apps/api/core"
+import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow"
 import { undo, redo, toggleComment } from "@codemirror/commands"
 import { EditorView } from "@codemirror/view"
 import { isCodeMirrorEditor } from "./utils/dom"
@@ -100,6 +101,7 @@ export type HoppAction =
   | "settings.theme.light" // Use light theme
   | "settings.theme.dark" // Use dark theme
   | "settings.theme.black" // Use black theme
+  | "settings.scaling" // Scale UI
   | "response.preview.toggle" // Toggle response preview
   | "response.schema.toggle" // Toggle response data schema
   | "response.file.download" // Download response as file
@@ -195,6 +197,7 @@ type HoppActionArgsMap = {
     envName: string
     variableName: string
   }
+  "settings.scaling": number
 }
 
 type KeysWithValueUndefined<T> = {
@@ -387,6 +390,17 @@ function setupCoreActionHandlers() {
         // NOTE: Don't call window.close() here as a fallback because
         // if the native command fails, it likely means this not in
         // the proper context, and window.close() would close the wrong thing.
+      }
+    }
+  })
+
+  bindAction("settings.scaling", async (value) => {
+    if (getKernelMode() === "desktop") {
+      const webview = getCurrentWebviewWindow()
+      try {
+        await webview.setZoom(value)
+      } catch (error) {
+        console.warn("Failed to set window zoom:", error)
       }
     }
   })

@@ -222,6 +222,14 @@
               <SmartAccentModePicker />
             </div>
           </section>
+          <section v-if="enableScaling">
+            <h4 class="font-semibold text-secondaryDark">
+              {{ t("settings.scaling") }}
+            </h4>
+            <div class="mt-4">
+              <SmartScaling />
+            </div>
+          </section>
         </div>
       </div>
 
@@ -321,9 +329,13 @@ import * as A from "fp-ts/Array"
 import { platform } from "~/platform"
 import IconDone from "~icons/lucide/check"
 import { KernelInterceptorService } from "~/services/kernel-interceptor.service"
+import { getKernelMode } from "@hoppscotch/kernel"
 
 const t = useI18n()
 const colorMode = useColorMode()
+const kernelMode = getKernelMode()
+
+const enableScaling = kernelMode === "desktop" || import.meta.env.DEV
 
 usePageHead({
   title: computed(() => t("navigation.settings")),
